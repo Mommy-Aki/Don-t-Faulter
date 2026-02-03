@@ -1,17 +1,55 @@
 import pygame
 from pathlib import Path
 
-class Movement:
-    ScreenOffset = 0
-    
-class Scene:
-    #BackgroundImage = pygame.image.load("")
+
+
+class Static:
+    class States:
+        On3DS = False # checks if speed should be increased
+        Running = True # if game is running
+        InGame = False # If In Game
+        TimeLimit = 1000 * 60 * 10 # 10 Minutes
+        
+    class Scenes:
+        BackgroundImage = None #pygame.image.load("")
+        pass    
 
     class Objects:
         class Flower:
-            Spritesheet = pygame.image.load(Path("./Assets/Monsters/BudgetFlowey.png").absolute())
+            Spritesheet = pygame.image.load(Path("./Assets/Monsters/BudgetFlowey.png").absolute()) # spritesheet for flower enemy
+    
+class CurrentObjects:
+    pass
+    
+    
+
+class Functions:
+    def Display():
+        #Workspace.Screen.Canvas.blit()
+        pygame.display.flip()
+        
+    def EventManager():
+        if pygame.key.get_focused():
+            Key = pygame.key.get_pressed()
+            if Key[pygame]:
+        
+
+
+class Workspace:
+    class Screen:
+        Canvas = pygame.display.get_surface()
+        ScreenOffset = 0
+    
+
             
 if __name__ == "__main__":
-    New = Scene.Objects.Flower.Spritesheet
     
-    print(New)
+    
+    
+    Game = pygame.init()
+    pygame.display.set_mode((500,500))
+    pygame.display.set_caption("Dienation")
+    
+    while Static.States.Running:
+        
+        Functions.Display()
